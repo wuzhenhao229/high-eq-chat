@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>接了么</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #fff;
+            color: #1d1d1f;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 24px 40px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #1d1d1f 0%, #424245 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero .subtitle-main {
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.6;
+            color: #1d1d1f;
+            margin-bottom: 10px;
+        }
+        .hero .subtitle-desc {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #86868b;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* ========== ASK SECTION ========== */
+        .ask-section {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 24px 20px;
+        }
+        .ask-card {
+            background: #f5f5f7;
+            border-radius: 20px;
+            padding: 32px;
+        }
+        .ask-label {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 16px;
+        }
+        .ask-input-wrap {
+            position: relative;
+        }
+        .ask-textarea {
+            width: 100%;
+            min-height: 100px;
+            border: 1px solid #d2d2d7;
+            border-radius: 14px;
+            padding: 16px 20px;
+            font-size: 16px;
+            line-height: 1.7;
+            font-family: inherit;
+            color: #1d1d1f;
+            background: #fff;
+            resize: none;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .ask-textarea::placeholder { color: #aeaeb2; }
+        .ask-textarea:focus {
+            border-color: #0071e3;
+            box-shadow: 0 0 0 4px rgba(0,113,227,0.1);
+        }
+        .ask-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 12px;
+            gap: 12px;
+            align-items: center;
+        }
+        .ask-clear {
+            background: none;
+            border: none;
+            font-size: 14px;
+            color: #86868b;
+            cursor: pointer;
+            font-family: inherit;
+            padding: 8px 12px;
+            display: none;
+        }
+        .ask-clear.visible { display: block; }
+        .ask-clear:hover { color: #1d1d1f; }
+        .ask-submit {
+            background: #1d1d1f;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .ask-submit:hover { background: #424245; }
+        .ask-submit:active { transform: scale(0.97); }
+
+        /* Hot scenarios */
+        .hot-section {
+            margin-top: 20px;
+        }
+        .hot-label {
+            font-size: 13px;
+            color: #86868b;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .hot-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .hot-chip {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid #d2d2d7;
+            background: #fff;
+            font-size: 13px;
+            color: #1d1d1f;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .hot-chip:hover { background: #e8e8ed; }
+        .hot-chip:active { transform: scale(0.96); }
+
+        /* ========== MATCH RESULTS ========== */
+        .match-section {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: none;
+        }
+        .match-section.visible { display: block; }
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .match-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1d1d1f;
+        }
+        .match-count {
+            font-size: 13px;
+            color: #86868b;
+        }
+        .match-tip {
+            background: #fef9ef;
+            border: 1px solid #f0e4c8;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .match-tip.visible { display: block; }
+        .match-tip-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #b8860b;
+            margin-bottom: 6px;
+        }
+        .match-tip-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #6b5900;
+        }
+        .match-card {
+            border: 1px solid #e8e8ed;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+            background: #fff;
+        }
+        .match-card-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #86868b;
+            background: #f5f5f7;
+            border-radius: 6px;
+            padding: 3px 10px;
+            margin-bottom: 10px;
+        }
+        .match-card-q {
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.5;
+            color: #1d1d1f;
+            margin-bottom: 16px;
+        }
+        .match-card-relevance {
+            font-size: 12px;
+            color: #86868b;
+            margin-bottom: 12px;
+        }
+        .match-answer {
+            padding: 16px 20px;
+            background: #f5f5f7;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .match-answer:last-child { margin-bottom: 0; }
+        .match-answer-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #86868b;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .match-answer-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #1d1d1f;
+            padding-right: 60px;
+        }
+        .match-answer-note {
+            font-size: 13px;
+            color: #86868b;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+        .match-copy-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: #fff;
+            border: 1px solid #d2d2d7;
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-size: 12px;
+            color: #1d1d1f;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .match-copy-btn:hover { background: #e8e8ed; }
+        .match-copy-btn.copied { background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
+        .match-no-result {
+            text-align: center;
+            padding: 40px 0;
+            color: #86868b;
+        }
+        .match-no-result-text { font-size: 16px; margin-bottom: 8px; }
+        .match-no-result-hint { font-size: 14px; }
+        .match-more {
+            text-align: center;
+            margin-top: 8px;
+            margin-bottom: 24px;
+        }
+        .match-more-btn {
+            background: none;
+            border: 1px solid #d2d2d7;
+            border-radius: 12px;
+            padding: 10px 24px;
+            font-size: 14px;
+            color: #1d1d1f;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .match-more-btn:hover { background: #f5f5f7; }
+
+        /* ========== DIVIDER ========== */
+        .section-divider {
+            max-width: 680px;
+            margin: 40px auto 32px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .section-divider::before,
+        .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e8e8ed;
+        }
+        .section-divider span {
+            font-size: 14px;
+            color: #86868b;
+            white-space: nowrap;
+        }
+
+        /* ========== BROWSE SECTION ========== */
+        .search-wrap {
+            max-width: 600px;
+            margin: 0 auto 20px;
+            padding: 0 24px;
+        }
+        .search-box {
+            background: #fff;
+            border: 1px solid #d2d2d7;
+            border-radius: 12px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .search-box:focus-within {
+            border-color: #0071e3;
+            box-shadow: 0 0 0 4px rgba(0,113,227,0.1);
+        }
+        .search-icon {
+            color: #86868b;
+            flex-shrink: 0;
+        }
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            padding: 12px;
+            background: transparent;
+            color: #1d1d1f;
+            font-family: inherit;
+        }
+        .search-box input::placeholder { color: #aeaeb2; }
+
+        .tags-wrap {
+            max-width: 600px;
+            margin: 0 auto 36px;
+            padding: 0 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .tag {
+            padding: 7px 16px;
+            border-radius: 20px;
+            border: 1px solid #d2d2d7;
+            background: #fff;
+            font-size: 13px;
+            color: #1d1d1f;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+        .tag:hover { background: #f5f5f7; }
+        .tag.active { background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
+
+        .qa-container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+        .qa-count {
+            font-size: 13px;
+            color: #86868b;
+            margin-bottom: 16px;
+        }
+        .qa-card {
+            border-bottom: 1px solid #e8e8ed;
+            padding: 24px 0;
+            cursor: pointer;
+        }
+        .qa-card:last-child { border-bottom: none; }
+        .qa-question {
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.5;
+            color: #1d1d1f;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        .qa-arrow {
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            color: #86868b;
+            transition: transform 0.3s;
+            margin-top: 4px;
+        }
+        .qa-card.open .qa-arrow { transform: rotate(180deg); }
+        .qa-answers {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .qa-card.open .qa-answers { max-height: 2000px; }
+        .answer-item {
+            margin-top: 16px;
+            padding: 16px 20px;
+            background: #f5f5f7;
+            border-radius: 12px;
+            position: relative;
+        }
+        .answer-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #86868b;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .answer-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #1d1d1f;
+            padding-right: 60px;
+        }
+        .answer-note {
+            font-size: 13px;
+            color: #86868b;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: #fff;
+            border: 1px solid #d2d2d7;
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-size: 12px;
+            color: #1d1d1f;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .copy-btn:hover { background: #e8e8ed; }
+        .copy-btn.copied { background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
+        .no-result {
+            text-align: center;
+            padding: 48px 0;
+            color: #86868b;
+            font-size: 15px;
+        }
+        .footer {
+            text-align: center;
+            padding: 32px 24px;
+            color: #86868b;
+            font-size: 12px;
+            border-top: 1px solid #e8e8ed;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 480px) {
+            .hero { padding: 60px 20px 32px; }
+            .hero h1 { font-size: 40px; }
+            .hero .subtitle-main { font-size: 17px; }
+            .hero .subtitle-desc { font-size: 13px; }
+            .ask-card { padding: 24px 20px; border-radius: 16px; }
+            .ask-label { font-size: 16px; }
+            .ask-textarea { min-height: 80px; font-size: 15px; padding: 14px 16px; }
+            .ask-submit { padding: 11px 22px; font-size: 14px; }
+            .hot-chip { font-size: 12px; padding: 6px 12px; }
+            .match-card { padding: 20px; }
+            .match-card-q { font-size: 16px; }
+            .match-answer-text { font-size: 14px; }
+            .qa-question { font-size: 16px; }
+            .answer-text { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <h1>接了么</h1>
+    <p class="subtitle-main">消灭「完了，我该怎么回？」计划开始ദ്ദി˶•̀_•́)✧！！</p>
+    <p class="subtitle-desc">一款帮你应对职场沟通的实用工具。遇到不知道怎么接的话，打开这里找答案，祝我们早日成为高情商打工人！</p>
+</section>
+
+<!-- ========== INTERACTIVE ASK SECTION ========== -->
+<section class="ask-section">
+    <div class="ask-card">
+        <div class="ask-label">说说你遇到了什么情况</div>
+        <div class="ask-input-wrap">
+            <textarea class="ask-textarea" id="askInput" placeholder="比如：老板让我周末加班但我不想去、同事在会上把我做的成果说成了他的、被突然点名发言脑子一片空白……"></textarea>
+        </div>
+        <div class="ask-actions">
+            <button class="ask-clear" id="askClear" onclick="clearAsk()">清除</button>
+            <button class="ask-submit" onclick="submitAsk()">帮我支招</button>
+        </div>
+        <div class="hot-section">
+            <span class="hot-label">试试这些热门场景</span>
+            <div class="hot-chips" id="hotChips"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== MATCH RESULTS ========== -->
+<section class="match-section" id="matchSection">
+    <div class="match-header">
+        <span class="match-title" id="matchTitle">为你找到的建议</span>
+        <span class="match-count" id="matchCount"></span>
+    </div>
+    <div class="match-tip" id="matchTip">
+        <div class="match-tip-label">沟通小贴士</div>
+        <div class="match-tip-text" id="matchTipText"></div>
+    </div>
+    <div id="matchList"></div>
+    <div class="match-more" id="matchMore" style="display:none;">
+        <button class="match-more-btn" onclick="showMoreMatches()">查看更多相关场景</button>
+    </div>
+</section>
+
+<!-- ========== DIVIDER ========== -->
+<div class="section-divider">
+    <span>精选场景库</span>
+</div>
+
+<!-- ========== BROWSE SECTION ========== -->
+<div class="search-wrap">
+    <div class="search-box">
+        <span class="search-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="text" id="searchInput" placeholder="在场景库中搜索" oninput="filterQA()">
+    </div>
+</div>
+
+<div class="tags-wrap" id="tagsWrap"></div>
+
+<div class="qa-container" id="qaContainer">
+    <div class="qa-count" id="qaCount"></div>
+    <div id="qaList"></div>
+</div>
+
+<div class="footer">接了么 — 职场沟通参考工具</div>
+
+<script>
+// ========== DATA ==========
+const qaData = [
+    // ===== 拒绝 (10) =====
+    { tag: "拒绝", q: "同事想让你帮忙做一个明显不属于你职责范围的杂活，你怎么拒绝？", answers: [
+        { text: "我也想帮你，但我手头这个需求老板催得紧，今天必须交。你看看行政那边有没有实习生能搭把手？", note: "用更紧急的任务做挡箭牌，同时给对方指一条明路。核心是让对方感觉你是心有余而力不足，而不是不愿意。" },
+        { text: "这块我不太熟悉，怕帮倒忙反而耽误你。你问问XX吧，他之前做过类似的，上手会更快。", note: "用「不熟悉」做理由比「没时间」更难被追问。推荐一个更合适的人，既解决了对方的问题，也让自己干净利落地脱身。" }
+    ]},
+    { tag: "拒绝", q: "同事想把他负责的工作直接甩给你做，你怎么挡回去？", answers: [
+        { text: "这个模块之前一直是你在跟，背景和细节你最清楚。我现在接手的话重新熟悉的时间成本太高了，可能反而耽误进度。你主导就好，有需要我帮忙参谋的随时说。", note: "强调「上下文连续性」和「时间成本」，让拒绝变成一种理性的项目判断，而不是人情冷暖的问题。" },
+        { text: "要不你先跟leader对齐一下这个活儿的归属？如果确认需要我接的话，我这边排进下周的迭代计划里。", note: "把决策权推到领导那里，既没直接拒绝，又增加了对方甩锅的流程成本。" }
+    ]},
+    { tag: "拒绝", q: "下班前十分钟同事突然甩来一个急活让你帮忙，你怎么说？", answers: [
+        { text: "收到，不过我这会儿手头有点收不了尾的事，现在接可能质量没法保证。如果不是特别急的话，我明天上午优先帮你弄，你看行吗？", note: "不直接拒绝而是延后交付时间，并强调「质量」。如果对方真的很急，他会自己去找别人。" },
+        { text: "这个大概需要多长时间？如果半小时内能搞定我可以留一下，时间长的话得明天了，我今晚有安排。", note: "先问清楚工作量再决定接不接，避免一句「好的」然后加班到半夜。" }
+    ]},
+    { tag: "拒绝", q: "领导周五下午发消息让你周末加班，你不想加，怎么回？", answers: [
+        { text: "领导，周末我已经有安排了不太方便调整。如果是急件的话，我今天晚走一会儿把能提前做的先做了，剩下的周一一早优先处理，您看行吗？", note: "拒绝加班但给出替代方案。你表现出来的不是不想干活，而是在有限条件下积极解决问题。" },
+        { text: "收到领导，具体是哪些内容需要周末完成？我评估一下工作量，如果量不大的话我远程处理一下，大块的工作周一我提前到公司赶。", note: "先问清楚范围再做决定，避免一口答应最后干了两天。" }
+    ]},
+    { tag: "拒绝", q: "领导临时加塞一个新任务，但你手里已经排满了，怎么说？", answers: [
+        { text: "没问题。不过我手头现在有A项目和B需求都在赶进度，如果加上这个新任务的话，A和B的交付时间可能要顺延。您看优先保哪个？", note: "把选择权交给领导，让他意识到你的资源是有限的。不是拒绝而是排优先级。" },
+        { text: "好的，我先把这个新任务的工作量评估一下。如果跟目前在做的事有冲突，我整理个优先级列表跟您确认一下，避免最后哪头都没做好。", note: "用「优先级列表」的方式把决策推回去，既显得专业又保护了自己。" }
+    ]},
+    { tag: "拒绝", q: "业务方提了一个明显不合理的需求，你怎么拒绝还能让对方以后少提这类需求？", answers: [
+        { text: "你这个需求我理解是想解决XX问题，但目前这个方案实现成本很高，ROI不太划算。我建议我们换一种方式达到同样的效果，你看这个方案行不行？", note: "先表示理解意图，再从数据和成本角度说明不合理，最后给替代方案。" },
+        { text: "这个需求涉及的改动面比较大，按流程需要你们负责人确认优先级后排进迭代。你先跟你们leader对齐一下，确认要做的话我这边安排。", note: "把决策权推到对方领导那里。增加了推进成本，不合理的需求往往就自己消失了。" }
+    ]},
+    { tag: "拒绝", q: "同事找你借钱，你不想借，怎么说不伤感情？", answers: [
+        { text: "真不凑巧，我最近刚还了一笔贷款，手头流动资金也不宽裕，实在帮不上忙。你看看其他渠道能不能先周转一下？", note: "钱不在手里是最硬的理由。表达遗憾但不松口，给对方指个替代方向。" },
+        { text: "借钱这个事我有个原则，不是针对你，对所有人都一样——朋友之间我一般不走借钱这条路，怕影响关系。你看看还有没有其他方式？", note: "用「我的原则」来拒绝，让对方知道你对谁都这样，不会觉得被针对。" }
+    ]},
+    { tag: "拒绝", q: "同事让你帮忙投票/点赞/砍一刀，你不想参与，怎么回？", answers: [
+        { text: "不好意思哈，我手机没装那个APP，弄不了，抱歉抱歉。", note: "技术性障碍是最好的拒绝理由，简洁有效，对方也不好追问。" },
+        { text: "我试了一下好像打不开链接，可能是我手机系统的问题。你发给其他人试试？", note: "用「打不开」做挡箭牌，比直接说不想帮柔和得多。" }
+    ]},
+    { tag: "拒绝", q: "领导让你去参加一个跟你业务完全无关的会议，你觉得是浪费时间，怎么推？", answers: [
+        { text: "领导，这个会议的主题主要是讨论XX，这块我不太熟悉，怕去了也贡献不了什么价值。要不我事后看会议纪要，有需要我配合的我再跟进？", note: "从「效率」和「价值」角度出发，让领导觉得你不去是为了不浪费资源。" },
+        { text: "好的，不过我手头正在赶XX的方案，这个会大概多久？如果超过一个小时的话，方案的交付时间可能要往后延一下。", note: "用正在做的工作制造冲突感，让领导自己权衡。" }
+    ]},
+    { tag: "拒绝", q: "办公室里只有你和老板两个人，老板喊你一起吃饭，你不太想去，怎么拒绝不尴尬？", answers: [
+        { text: "谢谢领导，今天中午跟朋友约好了饭，不太好改时间。下次您有空我请您，您看哪天方便？", note: "给出具体理由，同时主动抛出下次邀请，让拒绝变成延期。" },
+        { text: "领导我刚点了外卖马上就到了，今天就不蹭您的饭了。改天我请您尝尝附近新开的那家店？", note: "用已经有安排来挡，顺手给个台阶。关键是语气自然。" }
+    ]},
+    // ===== 接话 (10) =====
+    { tag: "接话", q: "领导在周会上当众表扬了你负责的项目，所有人都看着你，怎么回？", answers: [
+        { text: "谢谢领导认可，这个项目主要是团队配合得好。特别是XX在数据那块帮了很大的忙，后端XX也连着两天帮我们赶排期，功劳是大家的。", note: "把聚光灯分出去，提到具体同事的名字比空泛说「团队」更有诚意。" },
+        { text: "感谢领导关注，这个版本确实跑出了一些正反馈。接下来我们会把复盘做扎实，看看哪些打法可以复用到下个迭代里。", note: "接住表扬但迅速拉回业务视角，既不显得飘，又暗示你在想下一步。" }
+    ]},
+    { tag: "接话", q: "开会开到一半，领导突然点你名让你发言，你完全没准备，怎么不慌？", answers: [
+        { text: "好的，从执行层面说两点个人看法：第一，当前方案的核心卡点可能在资源排期上；第二，建议先拿最小可行路径跑个MVP验证一下，降低试错成本。说得不周全的地方大家帮我补充。", note: "先说「两点」给自己一个框架，不容易说散。从「执行层面」给自己定位。" },
+        { text: "这个问题我目前了解到的信息可能还不够全面。我先说说我观察到的部分——上次类似的需求我们踩过一个坑是XX，这次如果能提前规避会更顺。", note: "坦然承认信息不足比硬编强。用过往经验填充内容比凭空发挥更站得住脚。" }
+    ]},
+    { tag: "接话", q: "入职第一天让你做自我介绍，同事们都抬头看着你，说什么？", answers: [
+        { text: "大家好，我是XX，之前在XX做了三年XX方向的工作。这次过来负责XX业务线，后面肯定有很多需要请教大家的地方，先谢过各位。", note: "三段式：你是谁、之前干什么、接下来做什么。简洁利落最加分。" },
+        { text: "各位好，我叫XX，负责XX业务。之前在XX行业做了几年，对XX方向比较熟悉。工作之外比较喜欢XX，有相同爱好的同事可以一起玩。", note: "最后加一个爱好可以让人记住你。注意爱好选大众化的，别太小众。" }
+    ]},
+    { tag: "接话", q: "早上在电梯里碰到大老板了，就你们俩，空气有点凝固，怎么开口？", answers: [
+        { text: "X总早。上次您提的那个XX方向我们已经在推了，目前第一阶段基本跑通，下周应该能出初步数据。", note: "三十秒之内讲一个有进展的工作点，比尬聊天气强一百倍。" },
+        { text: "X总好，今天来得挺早。最近看您也挺忙的，注意休息。", note: "如果实在没什么工作进展可汇报，关心一句就行。简短、真诚。" }
+    ]},
+    { tag: "接话", q: "领导开完战略会讲了一堆方向和规划，最后说「大家回去想想怎么落地」，你怎么接？", answers: [
+        { text: "好的，我回去先把我们负责的部分拆一下，看看第一步先从哪个点切入落地，明天拉个简单的排期出来跟您对齐。", note: "领导要的不是你当场拍胸脯，而是你有拆解能力。给明确的下一步动作和时间节点。" },
+        { text: "收到，大方向我理解了。我先梳理一下跟现有业务的结合点，看看有没有能快速验证的切口，整理完先跟您过一遍再推。", note: "先理解再行动，「先跟您过一遍」既是尊重也是保护自己不跑偏。" }
+    ]},
+    { tag: "接话", q: "同事私下跟你吐槽工作太多太累、需求又变了，你怎么接？", answers: [
+        { text: "确实，最近需求变动是有点频繁。要不先把手里的事按优先级排一下？能砍的砍，能延的延，别啥都自己扛着。", note: "先共情再给实际建议，不敷衍也不煽动情绪。" },
+        { text: "我懂，上个月我那边也是这样。后来我直接跟leader拉了个需求池做优先级排序，砍了两个伪需求，整个节奏就顺了。你也可以试试。", note: "用自己的经历做参考而非说教，给一条具体可操作的路径。" }
+    ]},
+    { tag: "接话", q: "亲戚朋友问你「在大厂干这么久怎么还没升职啊」，怎么不尴尬地回？", answers: [
+        { text: "我们这行晋升看项目周期的，手里这个业务刚好在爬坡期，等跑出结果了自然就水到渠成了。", note: "把「没升」转化为「在积累」，用业务逻辑解释。" },
+        { text: "哈哈急什么，好饭不怕晚嘛。现在段位卡着是因为在啃硬骨头，等这块业务打下来比什么都值。", note: "轻松带过，暗示你是主动选择深耕而非被动等待。" }
+    ]},
+    { tag: "接话", q: "周会上讨论陷入冷场，领导环顾四周没人说话，你怎么破冰？", answers: [
+        { text: "我这边刚好看了下上个季度的数据，有一个点可以分享一下——XX指标环比涨了XX%，我觉得背后可能跟XX有关，大家觉得呢？", note: "用数据开场最安全，抛出具体事实比空谈观点更容易接话。" },
+        { text: "我先抛砖引玉说一个观察吧，最近用户侧反馈集中在XX这块，可能值得讨论一下是产品层面还是运营层面去解决。", note: "「抛砖引玉」降低姿态，把讨论的口子撕开就够了。" }
+    ]},
+    { tag: "接话", q: "会议上前一个同事刚分享完观点，主持人让你接着说，你怎么自然衔接？", answers: [
+        { text: "刚才XX提到的观点我很认同，特别是关于XX的部分。我在这个基础上补充一点，从我负责的业务线来看……", note: "先肯定再延伸，形成对话感而不是各说各的。" },
+        { text: "XX说得很到位，我换个角度补充一下。他讲的是用户侧的视角，我从技术实现的角度看，其实还有一个变量是……", note: "用「换个角度」做切入，既呼应了前面又展开了新维度。" }
+    ]},
+    { tag: "接话", q: "跨部门初次对接，对方leader客套说「久仰久仰」，你怎么接？", answers: [
+        { text: "哪里哪里，我们也一直很期待这次合作。贵团队在XX方面的沉淀我们之前就关注到了，正好这次能一起把事情做扎实。", note: "对等回应，把客套转化为对合作的期待。" },
+        { text: "谢谢，互相学习。我之前看过你们做的XX项目，效果确实很好。这次合作正好可以互补一下资源。", note: "具体提到对方的成绩比空洞的客套更有诚意。" }
+    ]},
+    // ===== 社交 (10) =====
+    { tag: "社交", q: "和领导吃饭冷场了，不知道聊什么，怎么自然地开口？", answers: [
+        { text: "您当年刚入行的时候，是怎么找到自己方向的？我现在有时候也挺迷茫的。", note: "向上请教是最自然的破冰方式。领导大多愿意分享成长经历。" },
+        { text: "最近看到咱们赛道有几个新政策要落地，您觉得接下来行业会往哪个方向走？", note: "聊行业趋势是安全且有质量的话题。" }
+    ]},
+    { tag: "社交", q: "给老板带了土特产，怎么开口不显得刻意？", answers: [
+        { text: "老板，周末回了趟老家，我妈非让我带这么多特产过来，说不带完不让出门。您尝尝看。", note: "把送东西的动机归到家人身上，降低「刻意讨好」的感觉。" },
+        { text: "这个是我们老家那边的时令货，外面不太买得到，正好带了几份。您试试合不合口味。", note: "强调「时令」和「稀缺性」，让东西本身成为话题。" }
+    ]},
+    { tag: "社交", q: "想把特产分给团队同事，怎么说比较自然？", answers: [
+        { text: "茶水间放了点老家带的零食，大家帮我消灭一下，我妈给塞太多了根本吃不完。", note: "放公共区域是最没压力的分享方式。「帮我消灭」把接受者变成帮忙的人。" },
+        { text: "各位，工位上放了点我老家的特产，路过顺手拿，别客气，再不吃要过期了。", note: "「要过期了」给大家一个台阶。" }
+    ]},
+    { tag: "社交", q: "跨部门合作的同事帮了大忙，想送点东西表示感谢，怎么说？", answers: [
+        { text: "上次那个项目全靠你扛，回老家带了点东西，不是什么贵的，就是想说一声真的谢谢。", note: "先说具体感谢的事，再给东西。东西只是载体，感谢才是重点。" },
+        { text: "之前那个需求你响应超快救了我命了。这是我老家的茶叶，不值什么钱但味道真不错，你试试。", note: "点出对方具体帮了什么忙，说明不是群发式感谢。" }
+    ]},
+    { tag: "社交", q: "想和不太熟的跨部门同事搞好关系，怎么自然地建联？", answers: [
+        { text: "Hi，我是XX组的，之后咱们业务上可能会经常打配合。之前在XX会上听过你的分享，讲得特别清楚，方便加个微信吗？", note: "先认可对方的专业能力，再提出连接请求。" },
+        { text: "你好，我们组后面有个方向可能跟你们有交集，提前认识一下。这是我从老家带的特产，尝尝看。", note: "有正当的业务理由建立连接，带点小东西是锦上添花。" }
+    ]},
+    { tag: "社交", q: "聚餐快结束了，想说点什么收个好尾", answers: [
+        { text: "今天听您聊了这么多，感觉好多事一下通透了，回去得好好消化一下。", note: "把聚餐定义为「有收获的交流」而不是「吃了顿饭」。" },
+        { text: "今天太开心了，平时在工位上都没机会这么聊。下次有好的馆子我来找，咱们再约。", note: "表达真实愉悦感并主动抛出下次的可能性。" }
+    ]},
+    { tag: "社交", q: "团建活动中和不熟的同事分到一组，怎么破冰？", answers: [
+        { text: "你是哪个组的？做什么方向的？我一直好奇你们那块业务的逻辑是什么样的。", note: "用业务话题开场是最安全的破冰。" },
+        { text: "终于不用看电脑了，感觉脖子都快长到屏幕里了。你平时加班多吗？", note: "适度自嘲打工人日常，瞬间拉近距离。" }
+    ]},
+    { tag: "社交", q: "老板聊到他的个人爱好，你完全不懂，怎么接话？", answers: [
+        { text: "真的吗？我之前完全不知道。您是怎么开始接触这个的？", note: "表达惊喜和好奇然后追问起源故事。你只需做好倾听者。" },
+        { text: "这个挺小众的啊，我之前一直想了解但没找到入门的路子，有什么推荐的吗？", note: "承认不懂但想学，请对方做引路人。比假装也喜欢真诚得多。" }
+    ]},
+    { tag: "社交", q: "和领导吃饭，要不要主动聊工作？怎么聊才不像在汇报？", answers: [
+        { text: "最近在做XX项目，过程中有个问题一直想找机会跟您请教一下，不知道方不方便？", note: "饭局上聊工作的正确姿势是请教，不是汇报。" },
+        { text: "工作的事回去再说，今天难得出来吃饭。您平时喜欢什么口味的菜？这道看着不错。", note: "如果气氛轻松就顺着聊生活。领导也是人，也想在饭桌上喘口气。" }
+    ]},
+    { tag: "社交", q: "事情比较复杂，线上聊了好几轮都没聊明白，怎么推进？", answers: [
+        { text: "我觉得这个事打字可能说不太清楚，要不咱们打个电话或者当面聊十分钟？我把背景和需要确认的点列一下，聊完效率高很多。", note: "复杂问题选择打电话比打字好，见面讲比打电话好。对方能感受到你的情绪和诚意。" },
+        { text: "要不我过来你工位一趟？带着文档直接面对面过一遍，五分钟就能对齐的事打字得来回半天。", note: "主动走到对方面前，效率拉满。" }
+    ]},
+    // ===== 反击 (10) =====
+    { tag: "反击", q: "评审会上同事当众质疑你的方案：「这个方案考虑得不够全面吧？」怎么回？", answers: [
+        { text: "这版方案是基于目前跑出来的数据和业务约束做的。你觉得哪个环节考虑得不够？说出来我们一起看看怎么优化。", note: "不卑不亢，用「基于数据」给自己打底，再把球抛回去。" },
+        { text: "理解，方案确实还在迭代中。不过当前这版重点解决的是XX核心问题，其他点我已经在二期规划里了。", note: "承认在迭代中但明确当前优先级，不被带节奏。" }
+    ]},
+    { tag: "反击", q: "同事在会上当众让你下不来台，语气里明显带着挑衅，怎么处理？", answers: [
+        { text: "看起来咱们对这个问题的理解有些不同，这很正常。为了不耽误大家时间，我们会后单独对齐一下细节。", note: "不在公开场合接招，把冲突拉到线下。既保护了自己也显得格局大。" },
+        { text: "你说的这个角度我听到了，我的判断依据是XX和XX，可能我们各自掌握的信息不完全一样。会后我把材料共享出来，大家看数据说话。", note: "用「信息差」解释分歧而非对错之争。" }
+    ]},
+    { tag: "反击", q: "出了问题同事甩锅说「你之前没给我资料啊」，但你明明发过了，怎么办？", answers: [
+        { text: "这个资料我周二下午就在项目群里发过了，我现在把聊天记录翻出来再转发一次，你看看是不是没注意到。", note: "不带情绪直接亮证据。「再转发一次」是表面帮忙，实际是当众澄清。" },
+        { text: "资料我之前发过一版，可能消息太多被刷过去了。我再发你一次，另外以后重要的文件我也同步抄送邮件，双保险。", note: "既纠正了事实又顺手立一个新规则。" }
+    ]},
+    { tag: "反击", q: "同事阴阳怪气地说「还是你们部门轻松啊，不像我们天天加班」，怎么接？", answers: [
+        { text: "哪有啊，我们只是加班的方式不太一样，很多事情带回家接着干了你们没看到而已。你们最近是赶什么项目这么拼？", note: "轻描淡写化解然后把话题丢回去。" },
+        { text: "你可能看到我们没坐在工位上，但线上消息半夜还在回呢。不过你们确实排期紧，有什么需要协作的随时说。", note: "先纠正误解再表达善意，不上头也不示弱。" }
+    ]},
+    { tag: "反击", q: "同事突然很认真地问你「你是不是对我有意见？」，怎么说？", answers: [
+        { text: "没有啊，怎么会。是不是我之前哪个沟通方式让你不舒服了？你直说，有的话我调整，咱们合作还是要顺畅为主。", note: "不否认得太用力，主动问对方感受。很多误解摊开说就没了。" },
+        { text: "完全没有，可能最近项目节奏紧我说话比较直，如果让你有这种感觉的话是我的问题，后面注意。", note: "把问题归因到「节奏紧」而非人际关系。" }
+    ]},
+    { tag: "反击", q: "领导私下问你「你觉得XX同事怎么样？」，明显是个坑，怎么回？", answers: [
+        { text: "从合作体感来说，他执行力很强，交付基本都能按时保质。如果说有可以提升的点，可能在跨团队沟通上可以再主动一些。", note: "先给正面评价，再给一个不痛不痒的「提升点」。" },
+        { text: "我跟他协作不多，了解比较有限。就我接触到的部分来看做事还挺靠谱的，具体的可能他的直属leader更有发言权。", note: "信息不够就别乱评价，把球踢给更合适的人。" }
+    ]},
+    { tag: "反击", q: "会议上同事把明明是你推动的项目成果说成了他的，你怎么办？", answers: [
+        { text: "补充一下，这个项目从立项到落地我们配合得确实很好。当时是我这边先完成了用户调研和方案设计，XX在后续执行阶段也出了不少力，整体才跑出这个结果。", note: "用「补充」的方式把自己的贡献客观还原。语气越平静越有力量。" },
+        { text: "说到这个项目，我简单补充一下背景：从需求发起、方案拉通到数据追踪都是我们这边主导的，协同的同事也配合得很好。", note: "用「补充背景」做包装，实际是在当众纠偏。" }
+    ]},
+    { tag: "反击", q: "同事总是什么都来问你、让你帮忙，已经影响你自己的工作了，怎么处理？", answers: [
+        { text: "这个问题你可以先查一下XX文档，里面有详细的操作指南。试完了还有卡点再来找我，我帮你看看哪里没跑通。", note: "给路径不给答案，引导对方先自己动手。" },
+        { text: "最近我这边排期也挺满的，这个你先尝试着做一版，做到哪里卡住了截图发我，我抽空帮你看。这样效率最高。", note: "明确自己的边界和节奏，「抽空」就是在告诉对方你不是随叫随到的。" }
+    ]},
+    { tag: "反击", q: "领导批评你说「你最近态度有点问题」，你觉得很委屈，怎么回？", answers: [
+        { text: "领导，可能我最近在推项目进度的时候表达方式上急躁了一些。我的出发点是想把事情更快推动起来，后面我注意沟通方式。", note: "承认「表达方式」而非「态度」，把问题缩小。同时亮出正面动机。" },
+        { text: "谢谢您直接跟我说，我回去反思一下。如果方便的话能不能跟我讲一下具体是哪个场景？我好有针对性地调整。", note: "不急着辩解先接住，再追问细节。" }
+    ]},
+    { tag: "反击", q: "茶水间有人问你「你觉得公司最近这个政策怎么样？」，感觉在试探你，怎么说？", answers: [
+        { text: "说实话了解得不多，不好随便评价。你是有什么具体的困扰吗？如果影响到业务了可以走正式渠道反馈。", note: "不表态不站队，把话题从八卦层面拉到解决问题层面。" },
+        { text: "还在消化中，每个政策出来肯定有它的考量吧。你怎么看？", note: "反问回去是最安全的做法。" }
+    ]},
+    // ===== 催促 (10) =====
+    { tag: "催促", q: "跨部门合作，对方一直拖着不配合，你怎么催？", answers: [
+        { text: "XX你好，跟你同步一下进度。这个项目下周三要给老板汇报，其中你那边负责的XX部分是关键依赖。如果这周五之前能给到的话，我这边下周一能赶出来。", note: "讲清楚时间节点和影响关系。不是催你快干，是告诉你如果你不动整个链路会卡在哪里。" },
+        { text: "XX，我理解你那边也忙。这样吧，我先把我能做的部分都做好，你那边只需要提供XX就行，其他的不用管。我尽量帮你把工作量降到最低。", note: "降低对方的配合成本。你把门槛降到最低，对方就不好意思再不动了。" }
+    ]},
+    { tag: "催促", q: "交上去的方案领导一直没回复，你不确定是没看到还是不满意，怎么跟进？", answers: [
+        { text: "领导，上次发您的XX方案不知道您看了没？如果方向没问题的话我就按这个推进了，如果需要调整您告诉我一声，我改完再推。", note: "给领导一个低成本的回复选项——没问题就不用回，有问题再说。" },
+        { text: "领导，XX方案因为涉及到下周的排期，我想跟您确认一下。您方便的时候我过来五分钟给您快速过一下？", note: "用时间紧迫性制造推进理由，降低领导的操作成本。" }
+    ]},
+    { tag: "催促", q: "你在群里发了消息@了相关人，但没人回复，怎么追？", answers: [
+        { text: "私聊对方：XX，群里发你的那个消息看到了吗？需要你帮忙确认一下XX，比较急。", note: "群消息容易被忽略，私聊的响应率高很多。" },
+        { text: "在群里再追一条：大家好，再同步一下，XX这个事项需要XX在今天下班前确认，有问题随时说。", note: "第二次发时带上明确的截止时间。不是催人，是同步信息。" }
+    ]},
+    { tag: "催促", q: "项目卡在审批流程上了，审批人迟迟没通过，怎么推？", answers: [
+        { text: "XX总，有个审批想跟您确认一下，因为下游XX环节在等这个结果，如果今天能通过的话整体时间线还来得及。", note: "说清楚哪个审批、下游在等什么，制造合理的紧迫感。" },
+        { text: "XX总，线上提交了一个审批想跟您同步一下背景。这个是关于XX的，比较简单，主要是走个流程。如果有任何疑问我随时过来跟您解释。", note: "线上留痕的同时线下提醒，「比较简单」降低审批人的心理负担。" }
+    ]},
+    { tag: "催促", q: "同事答应给你的交付物一直没给，你怎么催？", answers: [
+        { text: "XX，之前说的那个文档现在进展咋样了？我这边有个环节依赖你那个输出，如果今天能给初版的话我先用着，后面你再完善也行。", note: "先问进展再说依赖，然后降低交付标准。让对方觉得你是在帮他降低压力。" },
+        { text: "XX，我刚更新了项目进度表，你负责的XX部分我先标了'进行中'。预计什么时候能完成？我好同步给领导那边。", note: "用项目进度表间接催促，信息透明化是最温和也最有效的施压方式。" }
+    ]},
+    { tag: "催促", q: "客户/合作方的邮件发了好几天都没回，你怎么跟进？", answers: [
+        { text: "XX总您好，上周发您的那封邮件不知道您收到了没？怕被归到垃圾邮件了，我再发一遍。有几个细节想跟您确认一下，方便的话回复一下我好推进后续流程。", note: "用「怕进了垃圾邮件」给对方台阶下，降低回复门槛。" },
+        { text: "XX总，关于上次聊的XX合作，我这边准备了一些补充材料。方便加个微信吗？在微信上沟通可能更高效。", note: "换一个沟通渠道试试。" }
+    ]},
+    { tag: "催促", q: "需求评审完了但研发迟迟不排期，你怎么推动？", answers: [
+        { text: "XX，上次评审过的那个需求，技术方案那边有什么blocker吗？如果有卡点我们一起看看怎么解。如果没问题的话这个版本能排进去吗？", note: "先关心技术上是否有阻碍再提排期，显得你是来解决问题的。" },
+        { text: "我把评审结论整理成了一个TODO文档，里面列了每个模块的负责人和预期时间。XX你看一下你那块的时间评估有没有问题，没问题的话我同步给PM了。", note: "主动输出TODO文档推动落地。" }
+    ]},
+    { tag: "催促", q: "领导答应帮你协调资源但一直没动静，你怎么提醒？", answers: [
+        { text: "领导，跟您汇报一下XX项目的进展：目前A和B都已经完成了，下一步需要XX资源到位才能继续推。上次您说帮我协调一下，我这边需要做什么配合的吗？", note: "包装成「项目进度汇报」而非催促。" },
+        { text: "领导，关于上次说的那个资源协调，我准备了一份简要说明，您方便的话直接转发给XX就行，不用您再额外整理。", note: "提供可直接转发的材料，降低领导的操作成本。" }
+    ]},
+    { tag: "催促", q: "在群里被@确认数据，但你需要时间核实，怎么回？", answers: [
+        { text: "收到，稍等我核对一下原始文档，确认无误后回复大家。预计半小时内给到。", note: "第一时间响应加给出时间预期。不要秒回「好的」然后半天没下文。" },
+        { text: "这个数据我需要拉一下最新的报表再确认，直接口头说怕有误差。我下午三点前把核实结果发到群里，以文档为准。", note: "说明为什么不能秒回，体现严谨态度。" }
+    ]},
+    { tag: "催促", q: "上线前发现有个依赖项还没ready，对方一直没给进度，怎么推？", answers: [
+        { text: "XX，咱们这边已经全部ready了，就差你那个XX接口了。目前上线时间是周三，如果明天下班前能给到的话时间刚好。有什么我能帮忙的随时说。", note: "创造「就等你了」的紧迫感，同时表达愿意协助。" },
+        { text: "各位同步一下，我更新了上线checklist。目前只有XX还在进行中，其余环节都已完成。XX你评估一下什么时候能交付？", note: "通过公开checklist让进度透明化，温和施压。" }
+    ]},
+    // ===== 尴尬 (10) =====
+    { tag: "尴尬", q: "同事当面问你工资多少，你不想说，怎么回？", answers: [
+        { text: "够交房租够吃饭，偶尔还能喝杯瑞幸，就这水平。别的就别问了，公司不是不让聊这个嘛。", note: "用模糊但真实的生活场景代替具体数字。" },
+        { text: "你先说你的呗，我看看我要不要跳槽。", note: "用玩笑把问题丢回去。大多数人问工资自己也不想先说。" }
+    ]},
+    { tag: "尴尬", q: "你发消息发错群了，内容还有点敏感，怎么补救？", answers: [
+        { text: "赶紧撤回。如果撤回不了：抱歉各位，手滑发错了，请忽略。然后不要再解释，越描越黑。", note: "处理原则就是快速、简短、不纠缠。" },
+        { text: "如果涉及隐私或敏感信息，单独私信相关的人：不好意思发错了，里面的内容是另一个项目的内部沟通，还请帮忙保密。", note: "对特定的人私下沟通比在群里反复解释更有效。" }
+    ]},
+    { tag: "尴尬", q: "过年或聚餐时被长辈/同事催婚，你怎么接？", answers: [
+        { text: "急不来哈，目前先把自己的事理顺，该来的时候自然会来的。您帮我留意着，要是有靠谱的给我介绍介绍也行。", note: "温和但有边界感。「帮我留意」给了对方一个交代。" },
+        { text: "我也想啊，但这种事不能将就。您要是有合适的给我介绍，但别是那种只看了照片就让我去见面的哈。", note: "半开玩笑把球踢回去。" }
+    ]},
+    { tag: "尴尬", q: "不想参加同事聚餐，怎么拒绝不伤感情？", answers: [
+        { text: "今天真去不了，约了牙医好久才排上的号。下次一定到，你们帮我喝。", note: "给一个具体且不可抗力的理由。加一句「下次一定」维护关系。" },
+        { text: "最近在赶一个DDL，脑子实在转不动了，今天想早点回去躺平。下次我组局。", note: "用工作压力做挡箭牌。「下次我组局」化解拒绝的冷感。" }
+    ]},
+    { tag: "尴尬", q: "聚餐上被劝酒，但你真不想喝，怎么挡？", answers: [
+        { text: "真不好意思，昨天刚吃了头孢，医生说一滴都不能沾。以茶代酒敬您一杯。", note: "头孢加酒精的危险性是常识，没人会强劝。" },
+        { text: "我这个酒量你也不是不知道，真喝了一会儿丢人的是我。我以饮料代酒，心意到了。", note: "用自嘲酒量差做挡箭牌。" }
+    ]},
+    { tag: "尴尬", q: "被拉去KTV但不想唱歌，怎么自然地躲过去？", answers: [
+        { text: "我唱歌你们会后悔的。我就负责当气氛组——鼓掌、切歌、递话筒，专业辅助位。", note: "提前定义自己的角色——辅助而不是C位。" },
+        { text: "嗓子这两天有点不舒服，今晚当个快乐观众就好。你们尽情发挥。", note: "给一个身体原因简单直接。" }
+    ]},
+    { tag: "尴尬", q: "别人说了一段话你完全不知道怎么接，冷场了，怎么办？", answers: [
+        { text: "真的吗？这也太有意思了吧，然后呢？", note: "万能接话公式：认同+放大+追问。" },
+        { text: "你这个角度我还真没想过，展开说说？", note: "把对方的话定义为「独特的观点」，制造继续聊的空间。" }
+    ]},
+    { tag: "尴尬", q: "想结束一段已经聊了很久的闲聊，但不知道怎么抽身？", answers: [
+        { text: "跟你聊天太开心了，我突然想起来还有个邮件没回，先撤了哈，改天继续。", note: "先给正面评价再提出离开。" },
+        { text: "不好意思打断一下，三点有个会我得提前看下材料，咱们回头在线上接着聊？", note: "会议是最硬核的理由。" }
+    ]},
+    { tag: "尴尬", q: "同事找你倒苦水情绪宣泄，你不知道怎么回应才好？", answers: [
+        { text: "听起来你最近真的挺不容易的，能扛到现在已经很强了。", note: "情绪宣泄的人不需要建议，需要被看见。" },
+        { text: "你想聊聊具体是哪个环节最让你难受吗？还是就想有人听你说说？", note: "把选择权交给对方。" }
+    ]},
+    { tag: "尴尬", q: "同事想拉你一起吐槽领导/公司，你不想掺和，怎么说？", answers: [
+        { text: "我这人记性不好，听了容易忘。而且最近忙着赶项目脑子都不够用了，咱们还是聊聊中午吃啥吧。", note: "装傻充愣转移话题，避免留下把柄。" },
+        { text: "这个事我了解得不多，不太好评价。你要是有想法可以找个合适的渠道反馈一下。", note: "表态不参与但不否定对方的感受。" }
+    ]},
+    // ===== 失误 (10) =====
+    { tag: "失误", q: "汇报时你把关键数据说错了，领导和同事都在场，怎么补救？", answers: [
+        { text: "不好意思，我刚才说的那个数据有误，准确数字应该是XX。PPT里是对的，口述的时候记混了。", note: "立刻纠正，不要等别人指出来。越快更正越显得坦诚。" },
+        { text: "抱歉口误了，正确的是XX。会后我把校准过的完整数据文档发到群里，大家以文档为准。", note: "当场更正加会后补发双重保障。" }
+    ]},
+    { tag: "失误", q: "你答应同事今天给的材料忘了，他来找你了，怎么说？", answers: [
+        { text: "真不好意思，这事确实是我疏忽了，没有借口。我现在马上处理，最迟今天下班前给你，行不行？", note: "别编理由，直接认错加给明确时间节点。" },
+        { text: "抱歉，今天事情岔开了把这个给漏了。我手里有半成品，现在抓紧收尾，一小时内发你看来得及吗？", note: "给出具体补救时间并确认对方的deadline。" }
+    ]},
+    { tag: "失误", q: "开会迟到了五分钟，进门发现所有人都在等你，第一句说什么？", answers: [
+        { text: "让大家久等了，不好意思。（然后直接坐下进入状态参与讨论）", note: "道歉一句就够了，千万别长篇解释原因。用后续的投入度弥补。" },
+        { text: "抱歉迟到了。咱们开始吧，刚才聊到哪了？我跟上。", note: "快速融入节奏是最好的止损。" }
+    ]},
+    { tag: "失误", q: "老板提了一个方案你觉得明显不靠谱，但不能直说，怎么委婉表达？", answers: [
+        { text: "这个思路很有启发性，我顺着想了一下落地路径——在XX环节可能会遇到XX风险，如果能提前想好应对方案的话可行性会高很多。要不先做个小范围测试？", note: "先肯定方向再指出风险，用「落地路径」把问题具象化。" },
+        { text: "方向我理解了。从资源和排期来看如果一步到位可能压力比较大，要不我们先找一个最小切口验证效果，再决定要不要全量铺开？", note: "用MVP思维缓冲不靠谱的方案。" }
+    ]},
+    { tag: "失误", q: "消息/邮件发错人了，而且内容有点敏感，怎么善后？", answers: [
+        { text: "不好意思，这条消息发错了，请忽略。给你添麻烦了！（能撤回的第一时间撤回）", note: "速度是第一位的，越快处理影响越小。" },
+        { text: "抱歉，刚才那条发错对象了。如果你已经看到了，里面是另一个项目的内部沟通，还请帮忙保密，谢谢。", note: "如果对方已读就坦诚说明并请求保密。" }
+    ]},
+    { tag: "失误", q: "项目出了比较大的问题，领导在追责，话里话外在暗示是你的锅，怎么应对？", answers: [
+        { text: "关于这次的问题我先把时间线和各环节分工梳理一下。当时的决策背景是XX，我负责的部分在XX节点已经完成交付并且同步过。现在最重要的是先把问题解决。", note: "用事实和时间线说话，不推卸但也不背不该背的锅。" },
+        { text: "这次的情况我也在复盘。从我这边的环节来看，XX部分是按原计划推进的，问题主要出在XX环节的变量没预判到。我这边能做的是先把止损方案落下去。", note: "客观陈述执行情况，把问题归因到「变量」而非某个人。" }
+    ]},
+    { tag: "失误", q: "你忘了一个重要的deadline，等发现的时候已经过了，怎么处理？", answers: [
+        { text: "非常抱歉，这个时间节点确实是我疏忽了。目前的补救方案是：第一步先完成XX，预计明天中午前交付；第二步XX。我马上开始推。", note: "别花时间解释为什么忘了，所有精力放在「现在怎么补」上。" },
+        { text: "这个确实是我的失误，没有任何借口。我现在立刻赶进度，后面我会在日程里把所有关键节点设好提醒，不会再出现这种情况。", note: "承认错误加补救方案加预防机制三步走。" }
+    ]},
+    { tag: "失误", q: "客户投诉了你负责的项目，确实是你这边出了纰漏，怎么跟客户沟通？", answers: [
+        { text: "XX总，非常抱歉给您带来不好的体验，这次确实是我们流程上出了问题。我已经定位到原因了，解决方案是XX，预计XX时间修复完成。", note: "先道歉、再归因、给方案、给时间、承诺同步。" },
+        { text: "您反馈的问题我第一时间核实了，确实是我们的疏忽。目前已经在做紧急处理，同时拉上了技术负责人一起跟进，确保今天之内给您明确的解决结果。", note: "把你已经做的动作展示出来。" }
+    ]},
+    { tag: "失误", q: "你错过了一个重要会议，等你发现的时候会已经开完了，怎么补救？", answers: [
+        { text: "不好意思我今天日程冲突把这个会错过了。方便把会议纪要发我一下吗？需要我补充或跟进的部分我今天之内同步到位。", note: "第一时间找同事拿纪要，然后主动认领该你做的事。" },
+        { text: "这个会我没赶上，我刚已经找XX拿了纪要大致了解了讨论内容。关于XX的部分我有几个想法，整理好了发您看一下。", note: "别等领导来问责，主动出击。" }
+    ]},
+    { tag: "失误", q: "在会上叫错了同事的名字，场面一度很尴尬，怎么化解？", answers: [
+        { text: "不好意思口误了——XX（说出正确名字），最近脑子同时转三个项目嘴跟不上了。刚才说到哪了，我们继续。", note: "轻松带过加自嘲一句然后拉回正轨。" },
+        { text: "抱歉XX，叫错名字了，我的锅。（然后正常继续发言内容）", note: "快速道歉、更正、继续。不要反复解释。" }
+    ]}
+];
+
+// ========== HOT SCENARIOS ==========
+const hotScenarios = [
+    "老板让我周末加班",
+    "同事在会上抢了我的功劳",
+    "被突然点名发言脑子一片空白",
+    "同事甩锅说是我的问题",
+    "不知道怎么接领导的话",
+    "被问工资怎么回答",
+    "有人让我帮忙但我不想做",
+    "说错话了怎么补救",
+    "不想参加聚餐怎么拒绝",
+    "领导的方案不靠谱不敢说"
+];
+
+// ========== COMMUNICATION TIPS ==========
+const commTips = [
+    { keywords: ["复杂", "说不清", "聊了好几轮", "沟通不畅", "理解", "误解"], text: "碰到比较复杂的事情，打电话比打字好，见面讲比打电话好。对方能感受到你的情绪和诚意，有助于理解你、帮你推进甚至主动提出解决办法。" },
+    { keywords: ["跨部门", "不熟", "第一次", "建联", "认识", "配合"], text: "第一次沟通时可以想想对方的社交关系里有没有你认识的人，找到共同点能快速拉近距离。但要有边界感，套近乎也要适度。" },
+    { keywords: ["拒绝", "不想", "不去", "不做", "不加班", "不借"], text: "拒绝的核心不是「说不」，而是「管理预期」。试试三明治法：肯定对方 → 说明困难 → 给替代方案。温柔而坚定，不背锅不内耗。" },
+    { keywords: ["吐槽", "抱怨", "难受", "崩溃", "不容易", "情绪"], text: "面对别人的情绪宣泄，提供情绪价值比提供解决方案更重要。先认可对方的感受，再决定要不要给建议。倾听本身就是一种帮助。" },
+    { keywords: ["催", "拖", "没回", "不配合", "跟进", "审批"], text: "催人的核心是「降低对方的配合成本」。很多时候对方不是故意拖，是觉得配合你太麻烦了。把门槛降到最低，附上具体材料和明确时间节点。" },
+    { keywords: ["甩锅", "抢功", "背锅", "说成他的", "质疑", "挑衅"], text: "面对甩锅或抢功，用事实和记录说话。平时养成在群里/邮件里留痕的习惯，关键时刻就是你的证据。语气越平静越有力量。" },
+    { keywords: ["领导", "老板", "上司", "boss", "大佬"], text: "和领导沟通时，多用「请教」代替「汇报」，多表达「我想了解您的想法」而非「我做了什么」。记住：条理清晰地把事情说清楚，不要包装，让对方听明白。" },
+    { keywords: ["说错", "忘了", "迟到", "失误", "搞砸", "出错"], text: "犯了错最重要的是：① 马上承认 ② 给出补救方案 ③ 说明预防措施。对方要的不是你的解释，而是你什么时候能解决、以后怎么避免。" },
+    { keywords: ["聚餐", "吃饭", "喝酒", "KTV", "团建", "社交"], text: "职场社交的本质是「提供情绪价值」或「展示专业靠谱」。不要强迫自己成为社牛，做一个得体的人就赢了。行动代替语言，也能刷好感度。" },
+    { keywords: ["自我介绍", "入职", "新人", "第一天"], text: "自我介绍只需要三句话：你是谁、之前做什么、接下来做什么。简洁利落，信息密度高最加分。不要讲太多私人信息。" }
+];
+
+// ========== SMART MATCHING ==========
+function smartMatch(input) {
+    const text = input.toLowerCase().trim();
+    if (!text) return [];
+
+    const words = text.replace(/[，。！？、\s]+/g, ' ').split(' ').filter(w => w.length > 0);
+
+    const scored = qaData.map(item => {
+        let score = 0;
+        const qLower = item.q.toLowerCase();
+        const aTexts = item.answers.map(a => (a.text + ' ' + a.note).toLowerCase()).join(' ');
+
+        // Word-level matching in question (high weight)
+        words.forEach(word => {
+            if (word.length < 2) return;
+            if (qLower.includes(word)) score += 4;
+            if (aTexts.includes(word)) score += 1;
+        });
+
+        // Tag matching via intent keywords
+        const intentMap = {
+            '拒绝': ['拒绝', '不想', '不去', '不做', '推掉', '不加班', '不借', '不帮', '挡回', '不参加'],
+            '接话': ['接话', '回应', '说什么', '怎么回', '怎么说', '怎么接', '开口', '发言', '冷场', '表扬', '自我介绍'],
+            '反击': ['甩锅', '抢功', '质疑', '挑衅', '阴阳', '针对', '下不来台', '背锅', '吐槽领导', '评价同事'],
+            '催促': ['催', '跟进', '没回', '拖', '不配合', '没动静', '审批', '排期', '没给'],
+            '失误': ['说错', '忘了', '迟到', '发错', '失误', '搞砸', '出错', '叫错', '错过', '不靠谱'],
+            '尴尬': ['尴尬', '工资', '催婚', '不想喝', '不想唱', '聚餐', '借钱', '发错群', '吐槽', '情绪'],
+            '社交': ['吃饭', '特产', '破冰', '建联', '团建', '爱好', '送礼', '聊天', '聊什么']
+        };
+
+        Object.entries(intentMap).forEach(([tag, keywords]) => {
+            keywords.forEach(kw => {
+                if (text.includes(kw) && item.tag === tag) score += 3;
+            });
+        });
+
+        // Person matching
+        const personKws = ['老板', '领导', '上司', '同事', '客户', '跨部门', '长辈', '亲戚', '业务方', '甲方'];
+        personKws.forEach(pk => {
+            if (text.includes(pk) && qLower.includes(pk)) score += 2;
+        });
+
+        return { ...item, score };
+    });
+
+    return scored.filter(s => s.score > 0).sort((a, b) => b.score - a.score);
+}
+
+function findTip(input) {
+    const text = input.toLowerCase();
+    let bestTip = null;
+    let bestScore = 0;
+    commTips.forEach(tip => {
+        let score = 0;
+        tip.keywords.forEach(kw => {
+            if (text.includes(kw)) score++;
+        });
+        if (score > bestScore) {
+            bestScore = score;
+            bestTip = tip;
+        }
+    });
+    return bestScore > 0 ? bestTip : null;
+}
+
+// ========== ASK INTERACTION ==========
+let allMatches = [];
+let showCount = 3;
+
+function submitAsk() {
+    const input = document.getElementById('askInput').value.trim();
+    if (!input) return;
+
+    allMatches = smartMatch(input);
+    showCount = 3;
+    renderMatches(input);
+    document.getElementById('askClear').classList.add('visible');
+    document.getElementById('matchSection').classList.add('visible');
+    document.getElementById('matchSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function clearAsk() {
+    document.getElementById('askInput').value = '';
+    document.getElementById('askClear').classList.remove('visible');
+    document.getElementById('matchSection').classList.remove('visible');
+    allMatches = [];
+}
+
+function clickHot(text) {
+    document.getElementById('askInput').value = text;
+    submitAsk();
+}
+
+function showMoreMatches() {
+    showCount += 3;
+    renderMatches(document.getElementById('askInput').value.trim());
+}
+
+function renderMatches(input) {
+    const list = document.getElementById('matchList');
+    const countEl = document.getElementById('matchCount');
+    const tipEl = document.getElementById('matchTip');
+    const tipTextEl = document.getElementById('matchTipText');
+    const moreEl = document.getElementById('matchMore');
+    const titleEl = document.getElementById('matchTitle');
+
+    // Show tip
+    const tip = findTip(input);
+    if (tip) {
+        tipTextEl.textContent = tip.text;
+        tipEl.classList.add('visible');
+    } else {
+        tipEl.classList.remove('visible');
+    }
+
+    if (allMatches.length === 0) {
+        titleEl.textContent = '没有找到完全匹配的场景';
+        countEl.textContent = '';
+        list.innerHTML = `
+            <div class="match-no-result">
+                <div class="match-no-result-text">试试换个说法描述你的情况</div>
+                <div class="match-no-result-hint">比如说清楚对方是谁（老板/同事/客户）、你想怎样（拒绝/接话/反击）</div>
+            </div>`;
+        moreEl.style.display = 'none';
+        return;
+    }
+
+    titleEl.textContent = '为你找到的建议';
+    const showing = allMatches.slice(0, showCount);
+    countEl.textContent = `匹配到 ${allMatches.length} 个相关场景`;
+
+    list.innerHTML = showing.map(item => `
+        <div class="match-card">
+            <span class="match-card-tag">${item.tag}</span>
+            <div class="match-card-q">${item.q}</div>
+            ${item.answers.map((a, i) => `
+                <div class="match-answer">
+                    <button class="match-copy-btn" onclick="copyText(this, \`${a.text.replace(/`/g, "'").replace(/\\/g, '\\\\')}\`)">复制</button>
+                    <div class="match-answer-label">建议回复 ${i + 1}</div>
+                    <div class="match-answer-text">${a.text}</div>
+                    <div class="match-answer-note">${a.note}</div>
+                </div>
+            `).join('')}
+        </div>
+    `).join('');
+
+    moreEl.style.display = showCount < allMatches.length ? 'block' : 'none';
+}
+
+// ========== BROWSE SECTION ==========
+const allTags = [...new Set(qaData.map(item => item.tag))];
+let currentTag = 'all';
+
+function renderTags() {
+    const wrap = document.getElementById('tagsWrap');
+    let html = '<button class="tag active" onclick="filterByTag(this, \'all\')">全部</button>';
+    allTags.forEach(tag => {
+        html += `<button class="tag" onclick="filterByTag(this, '${tag}')">${tag}</button>`;
+    });
+    wrap.innerHTML = html;
+}
+
+function filterByTag(el, tag) {
+    currentTag = tag;
+    document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('searchInput').value = '';
+    renderQA(getFilteredData());
+}
+
+function getFilteredData() {
+    const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+    let data = qaData;
+    if (currentTag !== 'all') data = data.filter(item => item.tag === currentTag);
+    if (keyword) {
+        data = data.filter(item =>
+            item.q.toLowerCase().includes(keyword) ||
+            item.answers.some(a => a.text.toLowerCase().includes(keyword))
+        );
+    }
+    return data;
+}
+
+function filterQA() { renderQA(getFilteredData()); }
+
+function renderQA(data) {
+    const list = document.getElementById('qaList');
+    const count = document.getElementById('qaCount');
+    count.textContent = `${data.length} 个场景`;
+    if (data.length === 0) {
+        list.innerHTML = '<div class="no-result">没有找到相关场景，换个关键词试试</div>';
+        return;
+    }
+    list.innerHTML = data.map(item => `
+        <div class="qa-card" onclick="toggleCard(this)">
+            <div class="qa-question">
+                <span>${item.q}</span>
+                <svg class="qa-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="qa-answers">
+                ${item.answers.map((a, i) => `
+                    <div class="answer-item">
+                        <button class="copy-btn" onclick="event.stopPropagation(); copyText(this, \`${a.text.replace(/`/g, "'").replace(/\\/g, '\\\\')}\`)">复制</button>
+                        <div class="answer-label">回答 ${i + 1}</div>
+                        <div class="answer-text">${a.text}</div>
+                        <div class="answer-note">${a.note}</div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `).join('');
+}
+
+function toggleCard(card) { card.classList.toggle('open'); }
+
+function copyText(btn, text) {
+    navigator.clipboard.writeText(text);
+    btn.textContent = '已复制';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 1500);
+}
+
+// ========== HOT CHIPS ==========
+function renderHotChips() {
+    const wrap = document.getElementById('hotChips');
+    wrap.innerHTML = hotScenarios.map(s => `<button class="hot-chip" onclick="clickHot('${s}')">${s}</button>`).join('');
+}
+
+// ========== TEXTAREA AUTO RESIZE + ENTER ==========
+document.getElementById('askInput').addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 200) + 'px';
+    document.getElementById('askClear').classList.toggle('visible', this.value.trim().length > 0);
+});
+document.getElementById('askInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        submitAsk();
+    }
+});
+
+// ========== INIT ==========
+renderHotChips();
+renderTags();
+renderQA(qaData);
+</script>
+</body>
+</html>
