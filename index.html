@@ -470,98 +470,6 @@
             margin: 0 auto;
         }
 
-        /* ========== FEEDBACK ========== */
-        .feedback-section {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 0 24px 20px;
-        }
-        .feedback-card {
-            background: #f5f5f7;
-            border-radius: 20px;
-            padding: 32px;
-        }
-        .feedback-label {
-            font-size: 18px;
-            font-weight: 700;
-            color: #1d1d1f;
-            margin-bottom: 8px;
-        }
-        .feedback-desc {
-            font-size: 14px;
-            color: #86868b;
-            margin-bottom: 16px;
-            line-height: 1.6;
-        }
-        .feedback-textarea {
-            width: 100%;
-            min-height: 80px;
-            border: 1px solid #d2d2d7;
-            border-radius: 14px;
-            padding: 16px 20px;
-            font-size: 15px;
-            line-height: 1.7;
-            font-family: inherit;
-            color: #1d1d1f;
-            background: #fff;
-            resize: none;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        .feedback-textarea::placeholder { color: #aeaeb2; }
-        .feedback-textarea:focus {
-            border-color: #0071e3;
-            box-shadow: 0 0 0 4px rgba(0,113,227,0.1);
-        }
-        .feedback-actions {
-            display: flex;
-            gap: 12px;
-            margin-top: 12px;
-            align-items: center;
-        }
-        .feedback-contact {
-            flex: 1;
-            border: 1px solid #d2d2d7;
-            border-radius: 10px;
-            padding: 10px 16px;
-            font-size: 14px;
-            font-family: inherit;
-            color: #1d1d1f;
-            background: #fff;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        .feedback-contact::placeholder { color: #aeaeb2; }
-        .feedback-contact:focus { border-color: #0071e3; }
-        .feedback-submit {
-            background: #1d1d1f;
-            color: #fff;
-            border: none;
-            border-radius: 12px;
-            padding: 11px 24px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            font-family: inherit;
-            transition: background 0.2s, transform 0.1s;
-            white-space: nowrap;
-        }
-        .feedback-submit:hover { background: #424245; }
-        .feedback-submit:active { transform: scale(0.97); }
-        .feedback-submit:disabled { background: #86868b; cursor: not-allowed; }
-        .feedback-success {
-            display: none;
-            margin-top: 16px;
-            padding: 14px 20px;
-            background: #e8f5e9;
-            border-radius: 12px;
-            color: #2e7d32;
-            font-size: 14px;
-            font-weight: 500;
-            text-align: center;
-        }
-        .feedback-success.visible { display: block; }
-
         /* ========== RESPONSIVE ========== */
         @media (max-width: 480px) {
             .hero { padding: 60px 20px 32px; }
@@ -644,25 +552,6 @@
     <div class="qa-count" id="qaCount"></div>
     <div id="qaList"></div>
 </div>
-
-<!-- ========== FEEDBACK SECTION ========== -->
-<div class="section-divider">
-    <span>帮我变得更好</span>
-</div>
-<section class="feedback-section">
-    <div class="feedback-card">
-        <div class="feedback-label">提个意见或建议</div>
-        <div class="feedback-desc">用得顺不顺手？有想加的场景？有什么吐槽？随便写，只有作者能看到。</div>
-        <form id="feedbackForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" onsubmit="return submitFeedback(event)">
-            <textarea class="feedback-textarea" name="message" id="feedbackInput" placeholder="写下你的想法..." required></textarea>
-            <div class="feedback-actions">
-                <input type="text" class="feedback-contact" name="contact" placeholder="留个联系方式（选填，方便回复你）">
-                <button type="submit" class="feedback-submit" id="feedbackBtn">提交</button>
-            </div>
-        </form>
-        <div class="feedback-success" id="feedbackSuccess">谢谢你的反馈！我会认真看的 :)</div>
-    </div>
-</section>
 
 <div class="footer">接了么 — 职场沟通接话参考工具</div>
 
@@ -1226,40 +1115,6 @@ document.getElementById('askInput').addEventListener('keydown', function(e) {
         submitAsk();
     }
 });
-
-// ========== FEEDBACK ==========
-function submitFeedback(e) {
-    e.preventDefault();
-    const form = document.getElementById('feedbackForm');
-    const btn = document.getElementById('feedbackBtn');
-    const successEl = document.getElementById('feedbackSuccess');
-    btn.disabled = true;
-    btn.textContent = '提交中...';
-
-    fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-    }).then(res => {
-        if (res.ok) {
-            form.reset();
-            successEl.classList.add('visible');
-            btn.textContent = '已提交';
-            setTimeout(() => {
-                successEl.classList.remove('visible');
-                btn.textContent = '提交';
-                btn.disabled = false;
-            }, 3000);
-        } else {
-            btn.textContent = '提交失败，请重试';
-            btn.disabled = false;
-        }
-    }).catch(() => {
-        btn.textContent = '网络错误，请重试';
-        btn.disabled = false;
-    });
-    return false;
-}
 
 // ========== INIT ==========
 renderHotChips();
